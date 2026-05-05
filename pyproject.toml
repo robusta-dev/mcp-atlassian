@@ -28,6 +28,11 @@ dependencies = [
     "keyring>=25.6.0",
     "cachetools>=5.0.0",
     "types-cachetools>=5.5.0.20240820",
+    # Security: pin transitive deps to versions with known CVE fixes
+    "authlib>=1.6.9",
+    "cryptography>=46.0.7",
+    "PyJWT>=2.12.0",
+    "lxml>=6.1.0",
     "unidecode>=1.3.0",
     "truststore>=0.10.0",
     "tzdata>=2024.1; platform_system=='Windows'",

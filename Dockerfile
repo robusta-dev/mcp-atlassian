@@ -1,6 +1,11 @@
 # Use a Python image with uv pre-installed
 FROM ghcr.io/astral-sh/uv:python3.13-alpine AS uv
 
+# Accept version at build time so the installed package reports the correct
+# version even though .git is excluded from the build context.
+ARG BUILD_VERSION=0.0.0
+ENV UV_DYNAMIC_VERSIONING_BYPASS=${BUILD_VERSION}
+
 # Install the project into `/app`
 WORKDIR /app
 
@@ -35,6 +40,9 @@ RUN find /app/.venv -name '__pycache__' -type d -exec rm -rf {} + && \
 
 # Final stage
 FROM python:3.13-alpine
+
+# Upgrade musl to patch CVE-2026-40200 (qsort stack corruption)
+RUN apk upgrade --no-cache musl
 
 # Create a non-root user 'app'
 RUN adduser -D -h /home/app -s /bin/sh app
